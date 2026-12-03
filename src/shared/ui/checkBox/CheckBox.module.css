@@ -1,0 +1,23 @@
+.checkbox {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.checkbox__icon {
+    color: #8a8a8a;
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.checkbox:hover .checkbox__icon {
+    color: var(--x-app-color-selected-hover);
+}
+
+.checkbox[aria-checked='true'] .checkbox__icon {
+    color: var(--x-app-color-info);
+}

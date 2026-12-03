@@ -1,0 +1,30 @@
+.taskCard {
+    position: relative;
+    padding: 12px;
+    align-items: center;
+    display: flex;
+    min-width: 300px;
+    gap: 12px;
+    box-shadow: var(--x-app-elevation-shadow);
+    user-select: none;
+    cursor: pointer;
+}
+
+.taskCard:hover {
+    box-shadow: var(--x-app-elevation-shadow-hover);
+}
+
+.taskCard:active {
+    box-shadow: var(--x-app-elevation-shadow-active);
+}
+
+.taskCard > span {
+    width: 100%;
+}
+
+.cancelButton {
+    width: 26px;
+    position: absolute;
+    top: 6px;
+    right: 6px;
+}

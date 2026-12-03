@@ -1,0 +1,36 @@
+.filterInputWrapper {
+    position: relative;
+}
+
+.filterLabel {
+    padding: 0px 8px;
+    font-size: 12px;
+}
+
+.filterInput {
+    position: relative;
+    padding: 8px 16px;
+    width: 200px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    outline-color: var(--x-app-color-info);
+    z-index: 1100;
+}
+
+.filterItem {
+    padding: 8px 16px;
+    align-items: center;
+    justify-content: left;
+    max-width: 300px;
+    display: flex;
+    cursor: pointer;
+}
+
+.filterItem:hover {
+    background-color: #f0f0f0;
+}
+
+.filterItem[aria-selected=true] {
+    background-color: var(--x-app-color-selected-hover, #3eee431f);
+}
