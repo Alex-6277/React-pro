@@ -1,0 +1,57 @@
+.notification {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 32px;
+    width: 100%;
+}
+
+.notificationBkg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.2;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 4px;
+}
+
+.notification svg  {
+    width: 30px;
+}
+
+.notificationBkg[data-type=info] {
+    background-color: var(--x-app-color-info);
+    border-color: var(--x-app-color-info);
+}
+
+.notificationBkg[data-type=success] {
+    background-color: var(--x-app-color-success);
+    border-color: var(--x-app-color-success);
+}
+
+.notificationBkg[data-type=warning] {
+    background-color: var(--x-app-color-warning);
+    border-color: var(--x-app-color-warning);
+}
+
+.notificationBkg[data-type=error] {
+    background-color: var(--x-app-color-error);
+    border-color: var(--x-app-color-error);
+}
+
+.notification[data-type=info] svg {
+    fill: var(--x-app-color-info);
+}
+
+.notification[data-type=success] svg {
+    fill: var(--x-app-color-success);
+}
+
+.notification[data-type=warning] svg {
+    fill: var(--x-app-color-warning);
+}
+
+.notification[data-type=error] svg {
+    fill: var(--x-app-color-error);
+}

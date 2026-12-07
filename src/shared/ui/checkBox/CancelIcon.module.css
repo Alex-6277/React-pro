@@ -1,0 +1,9 @@
+.cancelIcon {
+    width: 30px;
+    display: block;
+    color: #8a8a8a;
+}
+
+.cancelIcon:hover {
+    color: #212121;
+}
