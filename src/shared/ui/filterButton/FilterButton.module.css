@@ -1,0 +1,69 @@
+.filterInputWrapper {
+    position: relative;
+    display: grid;
+    grid-template-rows: 32px max-content;
+    height: 32px;
+}
+
+.filterButton {
+    position: relative;
+    justify-self: end;
+    padding: 8px;
+    /*height: 50px;*/
+    /*width: 200px;*/
+    border-radius: 2px;
+    border: none;
+    cursor: pointer;
+    background-color: transparent;
+    color: var(--x-app-color-filter);
+    outline-color: var(--x-app-color-info);
+    /*box-shadow: var(--x-app-elevation-shadow);*/
+}
+
+.filterButton * {
+    pointer-events: none;
+}
+
+.filterButton:hover {
+    /*background-color: var(--x-app-color-selected);*/
+    /*box-shadow: var(--x-app-elevation-shadow-hover);*/
+    color: var(--x-app-color-info);
+}
+
+.filterMenu {
+    /*position: absolute;*/
+    /*top: 100%;*/
+    /*right: 0;*/
+    padding: 8px;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(auto-fit, minmax(30px, max-content));
+    background-color: #f0f0f0;
+    opacity: 1;
+    transition: all 150ms ease-in-out;
+    z-index: 1100;
+}
+
+.filterMenu[aria-hidden=true] {
+    padding: 0;
+    opacity: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.filterItem {
+    padding: 8px 16px;
+    align-items: center;
+    justify-content: left;
+    max-width: 300px;
+    display: flex;
+    cursor: pointer;
+}
+
+.filterItem:hover {
+    background-color: #f0f0f0;
+}
+
+.filterItem[aria-selected=true] {
+    background-color: var(--x-app-color-selected-hover, #3eee431f);
+}

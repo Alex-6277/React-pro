@@ -1,18 +1,25 @@
-.taskListContainer {
+.tasksContainer {
     padding: 12px;
     gap: 8px;
     width: fit-content;
     overflow-y: auto;
     overflow-x: hidden;
     display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: max-content max-content;
+    grid-template-columns: minmax(300px, 1fr);
+    grid-template-rows: auto minmax(100px, 1fr);
 }
 
-.taskList {
+.tasks {
     overflow-y: auto;
     overflow-x: hidden;
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: repeat(auto-fit, minmax(0, max-content));
+}
+
+.cancelButton {
+    width: 26px;
+    position: absolute;
+    top: 6px;
+    right: 6px;
 }

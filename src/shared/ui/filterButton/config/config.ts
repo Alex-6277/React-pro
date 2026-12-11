@@ -1,4 +1,4 @@
-import type { FilterType } from 'shared/ui/filterInput'
+import type { FilterType } from 'shared/ui/filterButton'
 
 export const config = {
     dict: {

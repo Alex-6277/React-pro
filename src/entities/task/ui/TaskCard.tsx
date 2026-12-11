@@ -1,23 +1,23 @@
-import { memo } from 'react';
-import type { TaskType } from 'entities/task/index';
+import { memo, useCallback } from 'react';
+import type { TaskType } from 'entities/task';
 import { CancelIcon, CheckBox } from 'shared/ui';
 import css from './Task.module.css';
 
 type Props = {
     task: TaskType;
-    onCheck: () => void;
+    onCheck: (task: TaskType) => void;
     onRemove: (id: TaskType['id']) => void;
 }
 
 export const TaskCard = memo(function ({ task, onCheck, onRemove }: Props) {
 
-    function handleCheck() {
-        onCheck();
-    }
+    const handleCheck = useCallback(() => {
+        onCheck(task);
+    }, [task])
 
-    function handleRemove() {
+    const handleRemove = useCallback(() => {
         onRemove(task.id);
-    }
+    }, [task])
 
     return <div className={css.taskCard} onClick={handleCheck}>
         <CheckBox checked={task.completed}/>
