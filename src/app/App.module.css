@@ -1,5 +1,6 @@
 :root {
     --x-app-paper: #f5f5f5;
+    --x-app-color-filter: rgb(203, 203, 203);
     --x-app-color-selected-hover: rgba(0, 180, 204, 0.56);
     --x-app-color-selected: rgba(0, 180, 204, 0.24);
     --x-app-color-info: rgb(41, 182, 246);

@@ -1,1 +1,1 @@
-export * from './TaskWidget'
+export * from './ui/TaskWidget'

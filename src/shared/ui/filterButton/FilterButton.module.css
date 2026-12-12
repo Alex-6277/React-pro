@@ -1,0 +1,64 @@
+.filterInputWrapper {
+    position: relative;
+    display: grid;
+    grid-template-rows: 32px max-content;
+    grid-template-columns: 1fr minmax(250px, max-content);
+    height: 32px;
+}
+
+.filterButton {
+    grid-column: 2 / span 1;
+    position: relative;
+    justify-self: end;
+    padding: 8px;
+    border-radius: 2px;
+    border: none;
+    cursor: pointer;
+    background-color: transparent;
+    color: var(--x-app-color-filter);
+    outline-color: var(--x-app-color-info);
+}
+
+.filterButton * {
+    pointer-events: none;
+}
+
+.filterButton:hover {
+    color: var(--x-app-color-info);
+}
+
+.filterMenu {
+    grid-column: 2 / span 1;
+    padding: 8px;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(auto-fit, minmax(30px, max-content));
+    background-color: #f0f0f0;
+    opacity: 1;
+    transition: all 150ms ease-in-out;
+    z-index: 1100;
+}
+
+.filterMenu[aria-hidden=true] {
+    padding: 0;
+    opacity: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.filterItem {
+    padding: 8px 16px;
+    align-items: center;
+    justify-content: left;
+    max-width: 300px;
+    display: flex;
+    cursor: pointer;
+}
+
+.filterItem:hover {
+    background-color: #f0f0f0;
+}
+
+.filterItem[aria-selected=true] {
+    background-color: var(--x-app-color-selected-hover, #3eee431f);
+}

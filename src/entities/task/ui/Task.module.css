@@ -20,6 +20,7 @@
 
 .taskCard > span {
     width: 100%;
+    text-overflow: ellipsis;
 }
 
 .cancelButton {

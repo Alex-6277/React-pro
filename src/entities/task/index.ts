@@ -1,2 +1,3 @@
-export * from './TaskCard'
-export type { TaskType } from './types/types'
+export * from './ui/TaskCard'
+export type { TaskType } from './model/types'
+export { useGetTasksQuery } from './api/tasksApi'
