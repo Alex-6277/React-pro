@@ -17,6 +17,9 @@ export const Header = () => {
                 </Link>
 
                 <Box component="nav" sx={{ ml: 'auto' }}>
+                    <Link href={ROUTES.Ref} sx={{ mx: 1 }}>
+                        6 урок
+                    </Link>
                     <Link href={ROUTES.Subscriber} sx={{ mx: 1 }}>
                         Подписка
                     </Link>

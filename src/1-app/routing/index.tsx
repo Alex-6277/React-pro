@@ -8,6 +8,7 @@ import { TaskPage } from "2-pages/task";
 import { SignUpPage } from "2-pages/SignUp";
 import { ROUTES } from "6-shared/config";
 import { SubscriberPage } from "2-pages/SubscriberPage";
+import { RefPage } from "2-pages/Ref/RefPage";
 
 export const router = createBrowserRouter([
     {
@@ -25,6 +26,10 @@ export const router = createBrowserRouter([
             {
                 path: ROUTES.Subscriber,
                 element: <SubscriberPage/>,
+            },
+            {
+                path: ROUTES.Ref,
+                element: <RefPage/>,
             },
             {
                 path: ROUTES.Formik,

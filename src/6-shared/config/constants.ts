@@ -5,6 +5,7 @@ export const ROUTES = {
     Formik: "/formik",
     Main: "/",
     NotFound: "*",
+    Ref: "/ref",
     RHF: "/rhf",
     SignUp: "/register",
     Subscriber: "/subscriber",
