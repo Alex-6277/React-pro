@@ -1,9 +1,14 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { App } from "app/App";
+import { Provider } from 'react-redux'
+import { RouterProvider } from 'react-router/dom';
+import { store } from '1-app/store/store.ts'
+import { router } from '1-app/routing';
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
-        <App/>
+        <Provider store={store}>
+            <RouterProvider router={router}/>
+        </Provider>
     </StrictMode>,
 )

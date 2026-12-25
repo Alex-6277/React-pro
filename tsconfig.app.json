@@ -20,32 +20,24 @@
     "noEmit": true,
     "jsx": "react-jsx",
     /* Linting */
+    "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
     "paths": {
-      "shared/*": [
-        "./src/shared/*"
-      ],
-      "entities/*": [
-        "./src/entities/*"
-      ],
-      "features/*": [
-        "./src/features/*"
-      ],
-      "widgets/*": [
-        "./src/widgets/*"
-      ],
-      "pages/*": [
-        "./src/pages/*"
-      ],
-      "app/*": [
-        "./src/app/*"
+      "*": [
+        "./src/*"
       ]
-    }
+    },
+    "rootDir": "./"
   },
   "include": [
     "src"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
   ]
 }

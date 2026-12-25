@@ -1,69 +1,61 @@
-import js from "@eslint/js";
-import react from "eslint-plugin-react";
-import reactHooks from "eslint-plugin-react-hooks";
-import jsxA11y from "eslint-plugin-jsx-a11y";
-import importPlugin from "eslint-plugin-import";
-import boundaries from "eslint-plugin-boundaries";
-import tsParser from "@typescript-eslint/parser";
-import prettier from "eslint-config-prettier";
+import js from '@eslint/js';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import tseslint from 'typescript-eslint';
+import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
+import eslintConfigPrettier from 'eslint-config-prettier/flat';
+import reactPlugin from '@eslint-react/eslint-plugin';
+import reactHooks from 'eslint-plugin-react-hooks';
+import fsdEslintConfig from '@zh2s/eslint-config-fsd';
+import globals from 'globals';
 
-export default [
-    js.configs.recommended,
-    prettier,
-
+export default defineConfig([
+    globalIgnores(['dist']),
+    tseslint.configs.recommended,
+    reactPlugin.configs['recommended-typescript'],
+    reactHooks.configs.flat.recommended,
+    fsdEslintConfig.flatConfig,
+    eslintPluginPrettierRecommended,
+    eslintConfigPrettier,
     {
-        files: ["**/*.{js,jsx,ts,tsx}"],
-
-        languageOptions: {
-            parser: tsParser,
-            ecmaVersion: 2020,
-            sourceType: "module",
-            parserOptions: {
-                project: "./tsconfig.json",
-            },
-        },
-
+        files: ['**/*.{ts,tsx}'],
+        extends: [js.configs.recommended],
         plugins: {
-            react,
-            "react-hooks": reactHooks,
-            "jsx-a11y": jsxA11y,
-            import: importPlugin,
-            boundaries,
+            js,
         },
-
-        settings: {
-            react: {
-                version: "detect",
+        languageOptions: {
+            globals: {
+                ...globals.browser,
+                ...globals.node,
             },
-
-            "boundaries/elements": [
-                { type: "shared", pattern: "src/shared/*" },
-                { type: "entities", pattern: "src/entities/*" },
-                { type: "features", pattern: "src/features/*" },
-                { type: "widgets", pattern: "src/widgets/*" },
-                { type: "pages", pattern: "src/pages/*" },
-                { type: "app", pattern: "src/app/*" },
-            ],
         },
-
         rules: {
-            ...react.configs.recommended.rules,
-            ...reactHooks.configs.recommended.rules,
-            ...jsxA11y.configs.recommended.rules,
-            ...importPlugin.configs.recommended.rules,
-
-            "boundaries/element-types": [
-                "error",
+            semi: ['error', 'always'],
+            'no-unused-vars': 'off',
+            'no-redeclare': 'off',
+            'no-restricted-imports': [
+                'error',
                 {
-                    default: "disallow",
-                    rules: [
-                        { from: "features", allow: ["shared", "entities"] },
-                        { from: "entities", allow: ["shared"] },
-                        { from: "widgets", allow: ["shared", "features", "entities"] },
-                        { from: "pages", allow: ["widgets", "features", "entities", "shared"] },
+                    patterns: [
+                        {
+                            group: ['@siburkit/inputs'],
+                            message:
+                                'Импорт из "@siburkit/inputs" запрещён. Используйте "@sibur/dsr-inputs" вместо этого.',
+                        },
                     ],
+                },
+            ],
+            'react-hooks/refs': 0,
+            '@typescript-eslint/no-explicit-any': 0,
+            '@typescript-eslint/ban-ts-comment': 0,
+            'no-console': [1, { allow: ['error', 'groupCollapsed', 'groupEnd', 'info'] }],
+            '@typescript-eslint/no-unused-vars': [
+                'warn',
+                {
+                    argsIgnorePattern: '^_',
+                    varsIgnorePattern: '^_',
+                    caughtErrorsIgnorePattern: '^_',
                 },
             ],
         },
     },
-];
+]);
