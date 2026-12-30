@@ -4,6 +4,11 @@ export interface SignUpRequest {
     password: string;
 }
 
+export interface SignInRequest {
+    email: string;
+    password: string;
+}
+
 export interface SignResponseSuccess {
     user: {
         id: string;

@@ -71,12 +71,12 @@ export const FormikForm = () => {
                     </Typography>
                     <Container maxWidth="sm" sx={{ width: '100%' }}>
                         <Form>
-                            <FirstName/>
-                            <MiddleName/>
-                            <LastName/>
+                            <FirstName />
+                            <MiddleName />
+                            <LastName />
 
-                            <Divider variant="middle" sx={{ mb: 4 }}/>
-                            <Skills initialSkillNumber={nextSkillNumber}/>
+                            <Divider variant="middle" sx={{ mb: 4 }} />
+                            <Skills initialSkillNumber={nextSkillNumber} />
 
                             <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, mb: 2 }}>
                                 <Button
@@ -98,8 +98,8 @@ export const FormikForm = () => {
                                     Отправить
                                 </Button>
                             </Box>
-                            <AutoSave key={resetCount} throttleMs={1000}/>
-                            <LostDataModal/>
+                            <AutoSave key={resetCount} throttleMs={1000} />
+                            <LostDataModal />
                         </Form>
                     </Container>
                 </Box>

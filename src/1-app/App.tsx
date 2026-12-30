@@ -13,9 +13,9 @@ export const App = withProviders(() => {
                     minHeight: '100vh',
                 }}
             >
-                <Header/>
+                <Header />
                 <Container maxWidth="lg" sx={{ py: 8 }}>
-                    <Outlet/>
+                    <Outlet />
                 </Container>
             </Box>
         </>

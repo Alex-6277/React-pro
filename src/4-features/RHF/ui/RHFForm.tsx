@@ -80,14 +80,14 @@ export const RHFForm = () => {
                     RHF form
                 </Typography>
                 <Container maxWidth="sm" sx={{ width: '100%' }}>
-                    <FirstName/>
-                    <MiddleName/>
+                    <FirstName />
+                    <MiddleName />
 
-                    <LastName/>
+                    <LastName />
 
-                    <Divider variant="middle" sx={{ mb: 4 }}/>
+                    <Divider variant="middle" sx={{ mb: 4 }} />
 
-                    <Skills/>
+                    <Skills />
 
                     <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, mb: 2 }}>
                         <Button
@@ -107,8 +107,8 @@ export const RHFForm = () => {
                             Отправить
                         </Button>
                     </Box>
-                    <AutoSave key={resetCount} throttleMs={1000}/>
-                    <LostDataModal/>
+                    <AutoSave key={resetCount} throttleMs={1000} />
+                    <LostDataModal />
                 </Container>
             </Box>
         </FormProvider>

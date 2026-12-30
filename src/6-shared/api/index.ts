@@ -1,2 +1,2 @@
-export * from './baseApi'
+export * from './baseApi';
 export * from './auth';

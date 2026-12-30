@@ -1,1 +1,1 @@
-export * from './RHFForm'
+export * from './RHFForm';

@@ -1,12 +1,10 @@
-import { Box, Button, Chip, Container, Divider, TextField, Typography } from "@mui/material";
-import { Controller, useFieldArray, useFormContext, useFormState, useWatch } from "react-hook-form";
-import { type SubscriberValues } from "4-features/SubscriberForm/model";
+import { Box, Button, Chip, Container, Divider, TextField, Typography } from '@mui/material';
+import { Controller, useFieldArray, useFormContext, useFormState, useWatch } from 'react-hook-form';
+import { type SubscriberValues } from '4-features/SubscriberForm/model';
 
 export function Subscribers() {
     const { control } = useFormContext<SubscriberValues>();
-    const {
-        fields: emailsValues,
-    } = useFieldArray<SubscriberValues>({
+    const { fields: emailsValues } = useFieldArray<SubscriberValues>({
         name: 'emails',
     });
 
@@ -43,18 +41,17 @@ export function Subscribers() {
                         />
                     )}
                 />
-                <Button type={'submit'}
+                <Button
+                    type={'submit'}
                     // loading={isPending}
-                        disabled={!email || emailsValues.some((e) =>
-                            e.value === email.trim())}
-                        color="primary"
-                        sx={{ mb: 2 }}
+                    disabled={!email || emailsValues.some((e) => e.value === email.trim())}
+                    color="primary"
+                    sx={{ mb: 2 }}
                 >
                     Подписаться
                 </Button>
 
-
-                <Divider variant="middle" sx={{ mb: 2 }}/>
+                <Divider variant="middle" sx={{ mb: 2 }} />
 
                 {emailsValues.map((e, index) => (
                     <Box key={e.id} sx={{ display: 'flex', mb: 1, alignItems: 'flex-start' }}>
@@ -63,8 +60,9 @@ export function Subscribers() {
                             control={control}
                             rules={{ deps: 'emails' }}
                             render={({ field }) => (
-                                <Chip label={field.value}
-                                      variant={'outlined'}
+                                <Chip
+                                    label={field.value}
+                                    variant={'outlined'}
                                     // onDelete={() => emailsRemove(field)}
                                 />
                             )}

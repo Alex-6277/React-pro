@@ -1,9 +1,13 @@
 export interface AuthInfo {
+    accessToken: string;
+    refreshToken: string;
     userId: string;
     name?: string;
 }
 
 export const createEmptyAuthContextInfo = (): AuthInfo => ({
+    accessToken: '',
+    refreshToken: '',
     userId: '',
     name: '',
 });

@@ -7,10 +7,9 @@ type Props = {
     task: TaskType;
     onCheck: () => void;
     onRemove: (id: TaskType['id']) => void;
-}
+};
 
 export const TaskCard = memo(function ({ task, onCheck, onRemove }: Props) {
-
     function handleCheck() {
         onCheck();
     }
@@ -19,9 +18,11 @@ export const TaskCard = memo(function ({ task, onCheck, onRemove }: Props) {
         onRemove(task.id);
     }
 
-    return <div className={css.taskCard} onClick={handleCheck}>
-        <CheckBox checked={task.completed}/>
-        <span>{task.title}</span>
-        <CancelIcon className={css.cancelButton} onClick={handleRemove}/>
-    </div>
-})
+    return (
+        <div className={css.taskCard} onClick={handleCheck}>
+            <CheckBox checked={task.completed} />
+            <span>{task.title}</span>
+            <CancelIcon className={css.cancelButton} onClick={handleRemove} />
+        </div>
+    );
+});

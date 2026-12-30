@@ -3,4 +3,4 @@ export type TaskType = {
     userId: string;
     title: string;
     completed: boolean;
-}
+};

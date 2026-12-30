@@ -3,9 +3,9 @@ import css from './CancelIcon.module.css';
 type Props = {
     className?: string;
     onClick: () => void;
-}
+};
 
-export function CancelIcon({className = "", onClick}: Props) {
+export function CancelIcon({ className = '', onClick }: Props) {
     return (
         <svg
             className={`${css.cancelIcon} ${className}`}
@@ -14,12 +14,7 @@ export function CancelIcon({className = "", onClick}: Props) {
             xmlns="http://www.w3.org/2000/svg"
             onClick={onClick}
         >
-            <path
-                d="M9 9L15 15M15 9L9 15"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-            />
+            <path d="M9 9L15 15M15 9L9 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
-    )
+    );
 }

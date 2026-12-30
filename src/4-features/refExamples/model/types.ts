@@ -4,15 +4,15 @@ export interface ClickDataRef {
 }
 
 export interface SomeValueRef {
-    current: string | null,
-    prev: string | null
+    current: string | null;
+    prev: string | null;
 }
 
 export interface FocusTrackerRef {
-    clickCount: number,
+    clickCount: number;
 }
 
 export interface DebouncedLoggerRef {
-    timerId?: number,
-    timeoutId: number,
+    timerId?: number;
+    timeoutId: number;
 }

@@ -6,7 +6,7 @@ export interface SaveToLS {
     subTitle?: string;
 }
 
-export const saveToLocaleStorage = ({ state, key, subTitle }: SaveToLS): void => {
+export const saveToLocaleStorage = ({ key, state, subTitle }: SaveToLS): void => {
     try {
         if (subTitle) {
             const prevDataByKey = loadFromLS<Record<string, unknown>>({ key });
@@ -46,14 +46,11 @@ export const loadFromLS = <T>({ key, subTitle }: LoadFromLS): T | undefined => {
 
                 return returnData as T;
             }
-
             return JSON.parse(serializedState);
         }
-
         return undefined;
     } catch (err) {
         console.error(err);
-
         return undefined;
     }
 };

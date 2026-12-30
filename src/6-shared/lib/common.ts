@@ -37,5 +37,5 @@ export const parseErrorMessageWithZod = (error: unknown, defaultErrorMessage = '
         return result.data.message;
     }
 
-    return defaultErrorMessage
+    return defaultErrorMessage;
 };

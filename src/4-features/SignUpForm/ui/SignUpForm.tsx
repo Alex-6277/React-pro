@@ -1,14 +1,14 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Button, Container, Divider, TextField, Typography } from '@mui/material';
-import { type FC, useEffect } from 'react';
+import { type FC } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
-import { type SignUpFormValues, signUpSchema } from "4-features/SignUpForm/model";
-import { useSignUpApi } from "../api/api";
-import { parseErrorMessageWithZod } from "6-shared/lib";
-import { useAuthContext } from "6-shared/model/authContext";
-import { Links } from "./Links";
+import { type SignUpFormValues, signUpSchema } from '4-features/SignUpForm/model';
+import { parseErrorMessageWithZod } from '6-shared/lib';
+import { useAuthContext } from '6-shared/model/authContext';
+import { useSignUpApi } from '../api/api';
+import { Links } from './Links';
 
 export const SignUpForm: FC = () => {
     const form = useForm<SignUpFormValues>({
@@ -34,10 +34,6 @@ export const SignUpForm: FC = () => {
     const { login } = useAuthContext();
     const navigate = useNavigate();
 
-    useEffect(() => {
-        console.warn({ errors, isValid, isSubmitted })
-    }, [errors, isValid, isSubmitted])
-
     const submitHandler = async (formValues: SignUpFormValues) => {
         const { confirmPassword, ...values } = formValues;
         try {
@@ -45,6 +41,8 @@ export const SignUpForm: FC = () => {
 
             if ('user' in response) {
                 login({
+                    refreshToken: '',
+                    accessToken: response.accessToken,
                     userId: response.user.id,
                     name: response.user.email,
                 });

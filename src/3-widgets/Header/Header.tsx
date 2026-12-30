@@ -1,7 +1,13 @@
 import { AppBar, Box, Link, Toolbar, Typography } from '@mui/material';
-import { ROUTES } from "6-shared/config";
+import { AUTHORIZED_LINKS, UNAUTHORIZED_LINKS } from '3-widgets/Header/config';
+import { ROUTES } from '6-shared/config';
+import { useAuthContext } from '6-shared/model/authContext';
 
 export const Header = () => {
+    const { accessToken } = useAuthContext();
+
+    const links = accessToken ? AUTHORIZED_LINKS : UNAUTHORIZED_LINKS;
+
     return (
         <AppBar
             position="static"
@@ -17,21 +23,11 @@ export const Header = () => {
                 </Link>
 
                 <Box component="nav" sx={{ ml: 'auto' }}>
-                    <Link href={ROUTES.Ref} sx={{ mx: 1 }}>
-                        6 урок
-                    </Link>
-                    <Link href={ROUTES.Subscriber} sx={{ mx: 1 }}>
-                        Подписка
-                    </Link>
-                    <Link href={ROUTES.Formik} sx={{ mx: 1 }}>
-                        Formik
-                    </Link>
-                    <Link href={ROUTES.RHF} sx={{ mx: 1 }}>
-                        RHF
-                    </Link>
-                    <Link href={ROUTES.SignUp} sx={{ mx: 1 }}>
-                        Регистрация
-                    </Link>
+                    {links.map((link) => (
+                        <Link key={link.href} href={link.href} sx={{ mx: 1 }}>
+                            {link.title}
+                        </Link>
+                    ))}
                 </Box>
             </Toolbar>
         </AppBar>

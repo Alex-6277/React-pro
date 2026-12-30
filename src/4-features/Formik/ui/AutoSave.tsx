@@ -22,7 +22,7 @@ export const AutoSave = ({ throttleMs }: Props) => {
 
     useEffect(() => {
         return () => {
-            console.log('cleanup');
+            console.info('cleanup');
             clearTimeout(saveTimeoutRef.current);
             clearTimeout(messageTimeoutRef.current);
             saveTimeoutRef.current = undefined;

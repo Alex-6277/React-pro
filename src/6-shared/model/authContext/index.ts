@@ -1,2 +1,2 @@
-export * from './auth'
-export * from './authContext'
+export * from './auth';
+export { useAuthContext, AuthContext } from './authContext';

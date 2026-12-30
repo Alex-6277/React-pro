@@ -50,7 +50,7 @@ export const Links = () => {
                         color="error"
                         size="small"
                     >
-                        <DeleteIcon/>
+                        <DeleteIcon />
                     </IconButton>
                 </Box>
             ))}
@@ -60,7 +60,7 @@ export const Links = () => {
                 onClick={() => linkAppend({ value: '' })}
                 color="primary"
                 sx={{ mb: 4 }}
-                startIcon={<AddIcon/>}
+                startIcon={<AddIcon />}
             >
                 Добавить ссылку
             </Button>

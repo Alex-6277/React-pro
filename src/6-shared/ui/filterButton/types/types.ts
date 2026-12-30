@@ -1,1 +1,1 @@
-export type FilterType = "all" | "completed" | "incomplete";
+export type FilterType = 'all' | 'completed' | 'incomplete';

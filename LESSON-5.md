@@ -1,6 +1,6 @@
 # LESSON-5 — Работа с useRef в React
 
-Ветка: feature/LESSON-5
+Ветка: lesson-5
 
 ## Запуск
 

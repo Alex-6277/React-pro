@@ -54,7 +54,7 @@ export const AutoSave = ({ throttleMs }: AutoSaveProps) => {
 
     return (
         showAutoSaveMsg && (
-            <Alert sx={{ mb: 2 }} icon={<CheckIcon fontSize="inherit"/>} severity="info">
+            <Alert sx={{ mb: 2 }} icon={<CheckIcon fontSize="inherit" />} severity="info">
                 Данные формы сохранены
             </Alert>
         )

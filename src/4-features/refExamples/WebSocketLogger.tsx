@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
-import { Box, Button, Typography } from "@mui/material";
-import { Circle, Send } from "@mui/icons-material";
+import { Circle, Send } from '@mui/icons-material';
+import { Box, Button, Typography } from '@mui/material';
+import { useEffect, useRef } from 'react';
 import { toast } from 'react-toastify';
 
 export function WebSocketLogger() {
@@ -10,7 +10,7 @@ export function WebSocketLogger() {
         socketRef.current = new WebSocket('wss://example.com/chat');
         socketRef.current.onmessage = (event) => {
             const message = JSON.parse(event.data);
-            console.log('Новое сообщение:', message);
+            console.info('Новое сообщение:', message);
         };
         return () => {
             socketRef.current?.close();
@@ -21,25 +21,28 @@ export function WebSocketLogger() {
         if (socketRef.current?.readyState === WebSocket.OPEN) {
             socketRef.current?.send(JSON.stringify({ type: 'chat', text }));
         } else {
-            toast.error("нет соединения")
+            toast.error('нет соединения');
         }
-
     };
 
     return (
         <Box>
-            <Typography variant={"h5"}>Компонент WebSocketLogger</Typography>
-            <Box sx={{
-                my: 1,
-                display: "grid",
-                gridTemplateColumns: "max-content 20px",
-                gridTemplateRows: "auto",
-                gap: 1
-            }}>
-                <Typography variant={"body1"}>Статус соединения: </Typography>
-                <Circle color={socketRef.current?.readyState !== WebSocket.OPEN ? "error" : "primary"}/>
+            <Typography variant={'h5'}>Компонент WebSocketLogger</Typography>
+            <Box
+                sx={{
+                    my: 1,
+                    display: 'grid',
+                    gridTemplateColumns: 'max-content 20px',
+                    gridTemplateRows: 'auto',
+                    gap: 1,
+                }}
+            >
+                <Typography variant={'body1'}>Статус соединения: </Typography>
+                <Circle color={socketRef.current?.readyState !== WebSocket.OPEN ? 'error' : 'primary'}/>
             </Box>
-            <Button variant={"contained"} onClick={() => sendMessage('Соединение создал!')}><Send/></Button>
+            <Button variant={'contained'} onClick={() => sendMessage('Соединение создал!')}>
+                <Send/>
+            </Button>
         </Box>
-    )
+    );
 }
